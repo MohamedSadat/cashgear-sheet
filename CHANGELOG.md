@@ -4,9 +4,11 @@ Every release of CashGear Sheet, newest first. Versions follow semantic versioni
 across the app, its crates and its packages. The release workflow takes each release's notes from
 its section here.
 
-## [Unreleased]
+## [1.10.0] - 2026-12-02
 
-Not released yet: these lines go into the next release's section.
+ERP data is ready to turn on per company: it opens several times faster, Cash Gear ERP's side is
+hardened, and both are checked against the live API. Cash Gear Workspace's workbooks open, save and
+preview here, on the web and in the desktop app. Tables darken in dark mode, and tiles build faster.
 
 - **Cash Gear Workspace's workbooks (Track S1 and S2):** Workspace's "Open in Cash Gear Sheet"
   opens a workbook at `/cloud`, and Save sends it back as a new version. A version saved by
@@ -22,13 +24,15 @@ Not released yet: these lines go into the next release's section.
   saving, Save a Copy, Reload and Reconnect work as at `/cloud`, and closing the window ends the
   session. Windows' titles now name their workbooks. The desktop app may now reach
   `https://workspace-api.cashgearerp.com`.
-
-## [1.10.0] - 2026-11-11
-
-ERP data is ready to turn on per company: it opens several times faster, Cash Gear ERP's side is
-hardened, and both are checked against the live API. Normal workbooks are unchanged, and their
-tiles build faster.
-
+- **Workspace's previews (Track S3 to S5):** `/embed` is the frame Workspace shows a workbook in,
+  read-only: it goes to a sheet, range or chart, follows Workspace's theme, direction and language,
+  refreshes when a new version is saved, and answers with a PNG of what it shows.
+- Workspace's workbooks are read from its storage account
+  (`https://cashgearworkspace.blob.core.windows.net`), which the web and desktop apps may now
+  reach; before, every read was refused.
+- **Tables in dark mode:** a table's or pivot table's own style darkens on a dark screen, its pale
+  stripes and its lines both, as charts' colours do, and its lines keep 3:1 contrast against the
+  sheet. A cell's own fill and stated colours stay as stored, and the saved file never changes.
 - **Opening ERP data is faster:** from Cash Gear ERP's answer to the sheet on screen, 1,000
   vendors take under 0.3 s and 10,000 about 0.75 s (they took 0.8 s and 2.8 s). The new workbook
   opens while the records download, they go into it as a file's sheet loads, and the grid draws
@@ -37,7 +41,7 @@ tiles build faster.
 - **Connection Info** shows the last request Cash Gear ERP refused or didn't answer, with its
   reference, which finds it in Cash Gear ERP's log.
 - A launch whose records fail to load leaves nothing open.
-- **Security:** the web app sends a content security policy and is never framed; links in a
+- **Security:** the web app sends a content security policy and is never framed, but for `/embed` in Workspace; links in a
   workbook open only web and mail addresses; ERP requests refuse redirects, so a session can't
   follow one.
 - **Desktop:** the app may reach Cash Gear ERP's API, ready for opening ERP data from the ERP in a
